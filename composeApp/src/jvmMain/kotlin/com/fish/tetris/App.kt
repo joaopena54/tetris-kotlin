@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.fish.tetris.engine.game.TetrisGame
+import com.fish.tetris.engine.game_state.GameState
 import com.fish.tetris.ui.game.screen.MenuScreen
 import com.fish.tetris.ui.menu.screen.GameScreen
 import org.jetbrains.compose.resources.painterResource
@@ -32,9 +33,7 @@ fun App() {
                 onStart = { screen = "game" }
             )
 
-            "game" -> GameScreen(
-                game = remember { TetrisGame() }
-            )
+            "game" -> GameScreen()
         }
     }
 }

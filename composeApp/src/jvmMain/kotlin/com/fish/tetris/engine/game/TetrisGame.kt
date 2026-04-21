@@ -2,6 +2,7 @@ package com.fish.tetris.engine.game
 
 import com.fish.tetris.engine.bag.TetrominoBag
 import com.fish.tetris.engine.board.Board
+import com.fish.tetris.engine.game_state.GameState
 import com.fish.tetris.engine.piece.Piece
 import com.fish.tetris.engine.piece.RotationResult
 import com.fish.tetris.engine.piece.pieceOf
@@ -23,7 +24,7 @@ class TetrisGame() {
 
     fun tick() {
 
-        if (!canMove(0 , 1)) {
+        if (!canMove(0, 1)) {
             board.place(currentPiece.type, currentPiece.currentShape(), currentPiece.x, currentPiece.y)
             board.verifyLines()
 
@@ -108,5 +109,11 @@ class TetrisGame() {
         currentPiece = pieceOf(bag.next())
     }
 
-
+    fun snapshot(): GameState {
+        return GameState(
+            board = board,
+            currentPiece = currentPiece.copy(),
+            gameOver = gameOver
+        )
+    }
 }

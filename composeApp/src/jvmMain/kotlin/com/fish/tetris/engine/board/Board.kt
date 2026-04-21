@@ -39,6 +39,8 @@ class Board (val width: Int = 10, val visibleHeight: Int = 20) {
 
     }
 
+    fun cellAt(x: Int, y: Int): Cell = grid[y][x]
+
     fun isSpawnBlocked(): Boolean {
         val hiddenRows = spawnSize
 
@@ -94,8 +96,7 @@ class Board (val width: Int = 10, val visibleHeight: Int = 20) {
                 val boardX = x + col
                 val boardY = y + row
 
-                //this might create a bug for not checking walls
-                if (boardY >= 0) {
+                if (boardX in 0 until width && boardY in 0 until height) {
                     grid[boardY][boardX] = cell
                 }
             }
@@ -111,4 +112,31 @@ class Board (val width: Int = 10, val visibleHeight: Int = 20) {
         return true
     }
 
+    /** Rows `0 .. visibleHeight + spawnSize - 1` (hidden buffer on top), columns `0 .. width - 1`. */
+    fun debugAsciiLocked(): String {
+        val totalH = visibleHeight + spawnSize
+        return buildString {
+            append("cols→ ")
+            appendLine((0 until width).joinToString("") { it.toString() })
+            for (y in 0 until totalH) {
+                append(y.toString().padStart(2))
+                append(' ')
+                for (x in 0 until width) {
+                    append(cellAt(x, y).toDebugChar())
+                }
+                appendLine()
+            }
+        }
+    }
+}
+
+private fun Cell.toDebugChar(): Char = when (this) {
+    Cell.EMPTY -> '.'
+    Cell.I -> 'I'
+    Cell.O -> 'O'
+    Cell.T -> 'T'
+    Cell.S -> 'S'
+    Cell.Z -> 'Z'
+    Cell.J -> 'J'
+    Cell.L -> 'L'
 }

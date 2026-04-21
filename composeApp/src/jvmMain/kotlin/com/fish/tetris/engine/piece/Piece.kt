@@ -1,6 +1,6 @@
 package com.fish.tetris.engine.piece
 
-class Piece(var x: Int = 10,
+data class Piece(var x: Int = 10,
             var y: Int = 20,
             var type: Tetromino,
             var rotation: Rotation = Rotation.SPAWN
@@ -18,12 +18,12 @@ class Piece(var x: Int = 10,
 
     fun moveLeft() {
 
-        x++
+        x--
     }
 
     fun moveRight() {
 
-        x--
+        x++
     }
 
     fun moveDown() {
